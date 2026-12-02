@@ -2367,6 +2367,15 @@ def extrair_ano(nc_nome: str) -> str:
         return nc_nome[:4]
     return "Sem Ano"
 
+def _agora_brasilia() -> datetime.datetime:
+    """Retorna data/hora atual no fuso horário oficial de Brasília (UTC-3)."""
+    tz_br = datetime.timezone(datetime.timedelta(hours=-3))
+    return datetime.datetime.now(tz_br)
+
+def _ano_calendario_atual() -> str:
+    """Retorna o ano calendário corrente em Brasília (ex.: '2026', e automaticamente '2027' na virada do ano)."""
+    return str(_agora_brasilia().year)
+
 def limpar_nome_aba(nome: str) -> str:
     """Remove caracteres proibidos pelo Excel em títulos de abas e limita a 30 caracteres."""
     if not nome:
@@ -4570,12 +4579,16 @@ def salvar_dados(dados_para_salvar):
     except Exception as e:
         st.error(formatar_erro_supabase(e, "salvamento de dados no banco"))
 
-# Abertura inicial garantida no ano corrente
-ano_atual_sistema = str(datetime.datetime.now().year)
+# Abertura inicial garantida no ano calendário corrente (vira automaticamente para 2027 na virada do ano)
+ano_atual_sistema = _ano_calendario_atual()
 anos_disponiveis = set(extrair_ano(nc) for nc in banco_dados.keys() if nc != "CONFIG_REQUISICAO" and extrair_ano(nc))
 anos_disponiveis.add(ano_atual_sistema)
 lista_anos = sorted(list(anos_disponiveis), reverse=True)
 idx_ano_padrao = lista_anos.index(ano_atual_sistema) if ano_atual_sistema in lista_anos else 0
+
+if st.session_state.get("ano_calendario_ref") != ano_atual_sistema:
+    st.session_state["ano_calendario_ref"] = ano_atual_sistema
+    st.session_state["filtro_ano_topo"] = ano_atual_sistema
 
 with col_topo_ano:
     idx_ano_sel = idx_ano_padrao
@@ -4630,7 +4643,7 @@ with tab_cadastro:
         
         col_nc1, col_nc2, col_nc3 = st.columns(3)
         with col_nc1:
-            nova_nc = st.text_input("Número da NC (Ex: 2026NC000511):", "", key="cad_numero_nc").strip().upper()
+            nova_nc = st.text_input(f"Número da NC (Ex: {ano_atual_sistema}NC000511):", "", key="cad_numero_nc").strip().upper()
             valor_nc = st.number_input("Valor Total Recebido na NC (R$):", min_value=0.0, step=100.0, key="cad_valor_nc")
         
         with col_nc2:
@@ -5207,7 +5220,7 @@ with tab_visualizacao:
                                 diex_val = st.text_input("Nº do DIEx:", value=info_forn.get("diex", ""))
                                 eb_val = st.text_input("Nº do EB (Processo/Documento):", value=info_forn.get("eb", ""))
                             with col_req2:
-                                data_val = st.text_input("Data (Ex: 08 de setembro de 2026):", value=info_forn.get("data", ""))
+                                data_val = st.text_input(f"Data (Ex: 08 de setembro de {ano_selecionado}):", value=info_forn.get("data", ""))
                                 assunto_val = st.text_input("Assunto (Ex: materiais de construção):", value=info_forn.get("assunto", ""))
                             
                             st.markdown("---")
@@ -5232,7 +5245,7 @@ with tab_visualizacao:
 
                         diex_display = info_forn.get("diex", "") if info_forn.get("diex", "") else "______"
                         eb_display = info_forn.get("eb", "") if info_forn.get("eb", "") else "_________________"
-                        data_display = info_forn.get("data", "") if info_forn.get("data", "") else "____ de _______________ de 2026"
+                        data_display = info_forn.get("data", "") if info_forn.get("data", "") else f"____ de _______________ de {ano_selecionado}"
                         assunto_display = info_forn.get("assunto", "") if info_forn.get("assunto", "") else "______________________"
                         local_display = html_cidade
                         
@@ -5662,7 +5675,7 @@ with tab_visao_global:
     total_itens_cadastrados = len(df_itens_ano)
     total_qtd_unidades = int(df_itens_ano["Qtd"].sum()) if not df_itens_ano.empty else 0
 
-    # Funções para Geração Oficial de Documentos (Excel com Itens e PDF A4 Paisagem)
+    # Funções para Geração Oficial de Documentos (Excel com Separação por NC + AutoFiltro Fixo e PDF A4 Paisagem)
     def gerar_excel_anual_completo(om_nome, secao_nome, ano_exercicio, ncs_lista, itens_lista, total_rec, total_emp, saldo_disp, pct_e, tot_itens, tot_qtd):
         import io
         import openpyxl
@@ -5676,8 +5689,10 @@ with tab_visao_global:
 
         cor_militar = "1E3A29"
         cor_militar_claro = "E8F5E9"
-        cor_cinza_claro = "F8FAFC"
-        
+        cor_grupo_alt = "EFF6F1"
+        cor_nc_banner = "D1E7DD"
+        cor_nc_subtotal = "E2EFE7"
+
         font_titulo = Font(name="Arial", size=13, bold=True, color=cor_militar)
         font_subtitulo = Font(name="Arial", size=11, bold=True, color="1E293B")
         font_meta = Font(name="Arial", size=9, italic=True, color="475569")
@@ -5685,19 +5700,26 @@ with tab_visao_global:
         font_card_valor = Font(name="Arial", size=11, bold=True, color=cor_militar)
         font_header_tab = Font(name="Arial", size=10, bold=True, color="FFFFFF")
         font_item_qtd = Font(name="Arial", size=9, bold=True, color="0F5132")
+        font_nc_banner = Font(name="Arial", size=9.5, bold=True, color=cor_militar)
+        font_nc_sub = Font(name="Arial", size=9.5, bold=True, color=cor_militar)
         font_total = Font(name="Arial", size=10, bold=True, color="000000")
 
         fill_header = PatternFill(start_color=cor_militar, end_color=cor_militar, fill_type="solid")
-        fill_zebrado = PatternFill(start_color=cor_cinza_claro, end_color=cor_cinza_claro, fill_type="solid")
+        fill_grupo_par = PatternFill(start_color=cor_grupo_alt, end_color=cor_grupo_alt, fill_type="solid")
+        fill_grupo_impar = PatternFill(start_color="FFFFFF", end_color="FFFFFF", fill_type="solid")
         fill_card = PatternFill(start_color="F1F5F9", end_color="F1F5F9", fill_type="solid")
         fill_qtd = PatternFill(start_color=cor_militar_claro, end_color=cor_militar_claro, fill_type="solid")
+        fill_nc_banner = PatternFill(start_color=cor_nc_banner, end_color=cor_nc_banner, fill_type="solid")
+        fill_nc_sub = PatternFill(start_color=cor_nc_subtotal, end_color=cor_nc_subtotal, fill_type="solid")
 
-        border_thin = Border(
-            left=Side(style="thin", color="CBD5E1"),
-            right=Side(style="thin", color="CBD5E1"),
-            top=Side(style="thin", color="CBD5E1"),
-            bottom=Side(style="thin", color="CBD5E1")
-        )
+        side_thin = Side(style="thin", color="CBD5E1")
+        side_sep_top = Side(style="medium", color=cor_militar)
+        border_thin = Border(left=side_thin, right=side_thin, top=side_thin, bottom=side_thin)
+        border_nc_banner = Border(left=side_thin, right=side_thin, top=side_sep_top, bottom=side_thin)
+        border_nc_first = Border(left=side_thin, right=side_thin, top=Side(style="thin", color=cor_militar), bottom=side_thin)
+        border_nc_last = Border(left=side_thin, right=side_thin, top=side_thin, bottom=Side(style="thin", color=cor_militar))
+        border_nc_single = Border(left=side_thin, right=side_thin, top=Side(style="thin", color=cor_militar), bottom=Side(style="thin", color=cor_militar))
+        border_nc_sub = Border(left=side_thin, right=side_thin, top=side_thin, bottom=side_sep_top)
         border_total = Border(
             top=Side(style="thin", color="000000"),
             bottom=Side(style="double", color="000000")
@@ -5736,7 +5758,7 @@ with tab_visao_global:
             c_val.alignment = Alignment(horizontal="center", vertical="center")
             c_val.border = border_thin
 
-        # 3. Cabeçalho da Tabela de Itens
+        # 3. Cabeçalho da Tabela de Itens (Linha Verde Fixa com AutoFiltro)
         colunas_itens = [
             "Item", "Nota de Crédito", "ND", "PI", "Subitem",
             "Descrição do Material / Serviço", "Quantidade (Qtd)",
@@ -5751,58 +5773,160 @@ with tab_visao_global:
             c.border = border_thin
         ws.row_dimensions[8].height = 28
 
-        # 4. Inserção de todos os itens adquiridos no ano
+        # 4. Agrupamento por NC mantendo separação própria (inclusive ao aplicar filtros na linha verde)
+        nc_meta_map = {str(n.get("NC", "")): n for n in (ncs_lista or [])}
+        itens_por_nc: Dict[str, List[Dict]] = {}
+        ordem_ncs: List[str] = []
+        for n_obj in (ncs_lista or []):
+            nc_k = str(n_obj.get("NC", "")).strip()
+            if nc_k and nc_k not in itens_por_nc:
+                itens_por_nc[nc_k] = []
+                ordem_ncs.append(nc_k)
+        for it in (itens_lista or []):
+            nc_k = str(it.get("NC", "")).strip() or "Sem NC"
+            if nc_k not in itens_por_nc:
+                itens_por_nc[nc_k] = []
+                ordem_ncs.append(nc_k)
+            itens_por_nc[nc_k].append(it)
+
+        ncs_com_itens = [k for k in ordem_ncs if itens_por_nc.get(k)]
         linha_atual = 9
-        for idx_it, it in enumerate(itens_lista, 1):
-            ws.cell(row=linha_atual, column=1, value=it.get("Item", idx_it)).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=2, value=str(it.get("NC", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=3, value=str(it.get("ND", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=4, value=str(it.get("PI", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=5, value=str(it.get("Subitem", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            
-            c_nome = ws.cell(row=linha_atual, column=6, value=str(it.get("Nome", "")))
-            c_nome.alignment = Alignment(horizontal="left", vertical="center")
+        ultima_linha_dados = 8
 
-            c_qtd = ws.cell(row=linha_atual, column=7, value=int(it.get("Qtd", 0)))
-            c_qtd.font = font_item_qtd
-            c_qtd.fill = fill_qtd
-            c_qtd.alignment = Alignment(horizontal="center", vertical="center")
-            c_qtd.number_format = "#,##0"
+        for idx_nc_blk, nc_k in enumerate(ncs_com_itens):
+            grupo_itens = sorted(
+                itens_por_nc[nc_k],
+                key=lambda x: int(x.get("Item", 0)) if str(x.get("Item", "")).isdigit() else 999999
+            )
+            meta_nc = nc_meta_map.get(nc_k, {})
+            nd_blk = str(meta_nc.get("ND") or grupo_itens[0].get("ND") or "-").strip()
+            pi_blk = str(meta_nc.get("PI") or grupo_itens[0].get("PI") or "-").strip()
+            sec_blk = str(meta_nc.get("Seção") or grupo_itens[0].get("Seção") or secao_nome).strip()
+            v_rec_blk = float(meta_nc.get("Valor Recebido") or 0.0)
+            v_emp_blk = float(meta_nc.get("Total Empenhado") or sum(float(x.get("Total", 0.0)) for x in grupo_itens))
+            v_sal_blk = float(meta_nc.get("Saldo") if meta_nc.get("Saldo") is not None else (v_rec_blk - v_emp_blk))
 
-            c_vu = ws.cell(row=linha_atual, column=8, value=float(it.get("Valor Unitário", 0.0)))
-            c_vu.alignment = Alignment(horizontal="right", vertical="center")
-            c_vu.number_format = "R$ #,##0.00"
-
-            c_tot = ws.cell(row=linha_atual, column=9, value=float(it.get("Total", 0.0)))
-            c_tot.font = Font(name="Arial", size=9, bold=True)
-            c_tot.alignment = Alignment(horizontal="right", vertical="center")
-            c_tot.number_format = "R$ #,##0.00"
-
-            ws.cell(row=linha_atual, column=10, value=str(it.get("Situação", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=11, value=str(it.get("Fornecedor", ""))).alignment = Alignment(horizontal="left", vertical="center")
-            ws.cell(row=linha_atual, column=12, value=str(it.get("CNPJ", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=13, value=str(it.get("Pregão", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=14, value=str(it.get("Ata", ""))).alignment = Alignment(horizontal="center", vertical="center")
-            ws.cell(row=linha_atual, column=15, value=str(it.get("Seção", ""))).alignment = Alignment(horizontal="center", vertical="center")
-
+            # Linha Banner Separadora da NC (sem mesclar células para preservar o AutoFiltro intacto)
+            ws.cell(row=linha_atual, column=1, value="NC").alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=2, value=nc_k).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=3, value=nd_blk).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=4, value=pi_blk).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=5, value="-").alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(
+                row=linha_atual,
+                column=6,
+                value=f"BLOCO NC {nc_k}  |  Concedido: R$ {v_rec_blk:,.2f}  |  Empenhado: R$ {v_emp_blk:,.2f}  |  Saldo: R$ {v_sal_blk:,.2f}  ({len(grupo_itens)} itens)"
+            ).alignment = Alignment(horizontal="left", vertical="center")
+            ws.cell(row=linha_atual, column=15, value=sec_blk).alignment = Alignment(horizontal="center", vertical="center")
             for col_i in range(1, 16):
-                cell_i = ws.cell(row=linha_atual, column=col_i)
-                cell_i.border = border_thin
-                if idx_it % 2 == 0 and col_i != 7:
-                    cell_i.fill = fill_zebrado
-
+                c_b = ws.cell(row=linha_atual, column=col_i)
+                c_b.font = font_nc_banner
+                c_b.fill = fill_nc_banner
+                c_b.border = border_nc_banner
+            ws.row_dimensions[linha_atual].height = 22
             linha_atual += 1
 
-        # 5. Linha de Totais da Lista de Itens
-        ws.cell(row=linha_atual, column=1, value="TOTAL CONSOLIDADO").alignment = Alignment(horizontal="center", vertical="center")
-        ws.cell(row=linha_atual, column=6, value=f"{len(itens_lista)} Itens Adquiridos").font = font_total
+            linha_ini_nc = linha_atual
+            fill_nc_grupo = fill_grupo_impar if idx_nc_blk % 2 == 0 else fill_grupo_par
+            qtd_itens_blk = len(grupo_itens)
 
-        c_sum_qtd = ws.cell(row=linha_atual, column=7, value=f"=SUM(G9:G{linha_atual-1})" if linha_atual > 9 else 0)
+            for pos_it, it in enumerate(grupo_itens):
+                ws.cell(row=linha_atual, column=1, value=it.get("Item", pos_it + 1)).alignment = Alignment(horizontal="center", vertical="center")
+                c_nc_cell = ws.cell(row=linha_atual, column=2, value=str(it.get("NC", nc_k)))
+                c_nc_cell.alignment = Alignment(horizontal="center", vertical="center")
+                c_nc_cell.font = Font(name="Arial", size=9, bold=True, color=cor_militar)
+
+                ws.cell(row=linha_atual, column=3, value=str(it.get("ND", nd_blk))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=4, value=str(it.get("PI", pi_blk))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=5, value=str(it.get("Subitem", ""))).alignment = Alignment(horizontal="center", vertical="center")
+
+                c_nome = ws.cell(row=linha_atual, column=6, value=str(it.get("Nome", "")))
+                c_nome.alignment = Alignment(horizontal="left", vertical="center")
+
+                c_qtd = ws.cell(row=linha_atual, column=7, value=int(it.get("Qtd", 0)))
+                c_qtd.font = font_item_qtd
+                c_qtd.fill = fill_qtd
+                c_qtd.alignment = Alignment(horizontal="center", vertical="center")
+                c_qtd.number_format = "#,##0"
+
+                c_vu = ws.cell(row=linha_atual, column=8, value=float(it.get("Valor Unitário", 0.0)))
+                c_vu.alignment = Alignment(horizontal="right", vertical="center")
+                c_vu.number_format = "R$ #,##0.00"
+
+                c_tot = ws.cell(row=linha_atual, column=9, value=float(it.get("Total", 0.0)))
+                c_tot.font = Font(name="Arial", size=9, bold=True)
+                c_tot.alignment = Alignment(horizontal="right", vertical="center")
+                c_tot.number_format = "R$ #,##0.00"
+
+                ws.cell(row=linha_atual, column=10, value=str(it.get("Situação", ""))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=11, value=str(it.get("Fornecedor", ""))).alignment = Alignment(horizontal="left", vertical="center")
+                ws.cell(row=linha_atual, column=12, value=str(it.get("CNPJ", ""))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=13, value=str(it.get("Pregão", ""))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=14, value=str(it.get("Ata", ""))).alignment = Alignment(horizontal="center", vertical="center")
+                ws.cell(row=linha_atual, column=15, value=str(it.get("Seção", sec_blk))).alignment = Alignment(horizontal="center", vertical="center")
+
+                if qtd_itens_blk == 1:
+                    borda_it = border_nc_single
+                elif pos_it == 0:
+                    borda_it = border_nc_first
+                elif pos_it == qtd_itens_blk - 1:
+                    borda_it = border_nc_last
+                else:
+                    borda_it = border_thin
+
+                for col_i in range(1, 16):
+                    cell_i = ws.cell(row=linha_atual, column=col_i)
+                    cell_i.border = borda_it
+                    if col_i != 7:
+                        cell_i.fill = fill_nc_grupo
+
+                linha_atual += 1
+
+            linha_fim_nc = linha_atual - 1
+
+            # Subtotal dinâmico da NC (SUBTOTAL recalcula automaticamente quando o usuário usa o AutoFiltro!)
+            ws.cell(row=linha_atual, column=1, value="SUBTOTAL").alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=2, value=nc_k).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=3, value=nd_blk).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=4, value=pi_blk).alignment = Alignment(horizontal="center", vertical="center")
+            ws.cell(row=linha_atual, column=6, value=f"Subtotal da NC {nc_k} ({qtd_itens_blk} itens)").alignment = Alignment(horizontal="left", vertical="center")
+
+            c_sub_qtd = ws.cell(row=linha_atual, column=7, value=f"=SUBTOTAL(9,G{linha_ini_nc}:G{linha_fim_nc})")
+            c_sub_qtd.alignment = Alignment(horizontal="center", vertical="center")
+            c_sub_qtd.number_format = "#,##0"
+
+            c_sub_tot = ws.cell(row=linha_atual, column=9, value=f"=SUBTOTAL(9,I{linha_ini_nc}:I{linha_fim_nc})")
+            c_sub_tot.alignment = Alignment(horizontal="right", vertical="center")
+            c_sub_tot.number_format = "R$ #,##0.00"
+
+            ws.cell(row=linha_atual, column=15, value=sec_blk).alignment = Alignment(horizontal="center", vertical="center")
+            for col_i in range(1, 16):
+                c_s = ws.cell(row=linha_atual, column=col_i)
+                c_s.font = font_nc_sub
+                c_s.fill = fill_nc_sub
+                c_s.border = border_nc_sub
+            ws.row_dimensions[linha_atual].height = 20
+            ultima_linha_dados = linha_atual
+            linha_atual += 1
+
+            # Linha espaçadora visual entre NCs (dentro do AutoFilter explícito, sem interromper o filtro)
+            if idx_nc_blk < len(ncs_com_itens) - 1:
+                ws.row_dimensions[linha_atual].height = 9
+                ultima_linha_dados = linha_atual
+                linha_atual += 1
+
+        # 5. Linha de Total Geral Consolidado (usa SUBTOTAL para acompanhar o filtro sem somar subtotais intermediários)
+        if linha_atual == 9:
+            linha_atual = 9
+        ws.cell(row=linha_atual, column=1, value="TOTAL CONSOLIDADO").alignment = Alignment(horizontal="center", vertical="center")
+        ws.cell(row=linha_atual, column=6, value=f"{len(itens_lista)} Itens Adquiridos em {len(ncs_com_itens)} NCs").font = font_total
+
+        c_sum_qtd = ws.cell(row=linha_atual, column=7, value=f"=SUBTOTAL(9,G9:G{ultima_linha_dados})" if ultima_linha_dados >= 9 else 0)
         c_sum_qtd.font = Font(name="Arial", size=10, bold=True, color="0F5132")
         c_sum_qtd.alignment = Alignment(horizontal="center", vertical="center")
         c_sum_qtd.number_format = "#,##0"
 
-        c_sum_tot = ws.cell(row=linha_atual, column=9, value=f"=SUM(I9:I{linha_atual-1})" if linha_atual > 9 else 0)
+        c_sum_tot = ws.cell(row=linha_atual, column=9, value=f"=SUBTOTAL(9,I9:I{ultima_linha_dados})" if ultima_linha_dados >= 9 else 0)
         c_sum_tot.font = Font(name="Arial", size=10, bold=True, color=cor_militar)
         c_sum_tot.alignment = Alignment(horizontal="right", vertical="center")
         c_sum_tot.number_format = "R$ #,##0.00"
@@ -5812,15 +5936,19 @@ with tab_visao_global:
             cell_tot.font = font_total
             cell_tot.border = border_total
 
+        # Fixa o AutoFiltro na linha verde (Linha 8) cobrindo todos os blocos até a última NC e congela o cabeçalho
+        ws.auto_filter.ref = f"A8:O{max(8, ultima_linha_dados)}"
+        ws.freeze_panes = "A9"
+
         larguras = {
-            "A": 8, "B": 17, "C": 12, "D": 12, "E": 12,
-            "F": 45, "G": 18, "H": 18, "I": 18, "J": 18,
+            "A": 10, "B": 17, "C": 12, "D": 12, "E": 12,
+            "F": 48, "G": 18, "H": 18, "I": 18, "J": 18,
             "K": 28, "L": 20, "M": 14, "N": 14, "O": 14
         }
         for col_l, w in larguras.items():
             ws.column_dimensions[col_l].width = w
 
-        # Aba 2: Relação de Notas de Crédito
+        # Aba 2: Relação de Notas de Crédito (também com AutoFiltro e cabeçalho fixo)
         ws2 = wb.create_sheet(title="Notas de Crédito")
         ws2.views.sheetView[0].showGridLines = True
         ws2["A1"] = f"Relação de Notas de Crédito - Exercício {ano_exercicio}"
@@ -5832,13 +5960,13 @@ with tab_visao_global:
             cell_h.fill = fill_header
             cell_h.alignment = Alignment(horizontal="center", vertical="center")
             cell_h.border = border_thin
-        
+
         for idx_nc, nc_obj in enumerate(ncs_lista, 4):
             ws2.cell(row=idx_nc, column=1, value=str(nc_obj.get("NC", ""))).alignment = Alignment(horizontal="center")
             ws2.cell(row=idx_nc, column=2, value=str(nc_obj.get("ND", ""))).alignment = Alignment(horizontal="center")
             ws2.cell(row=idx_nc, column=3, value=str(nc_obj.get("PI", ""))).alignment = Alignment(horizontal="center")
             ws2.cell(row=idx_nc, column=4, value=int(nc_obj.get("Qtd Itens", 0))).alignment = Alignment(horizontal="center")
-            
+
             c_rec = ws2.cell(row=idx_nc, column=5, value=float(nc_obj.get("Valor Recebido", 0.0)))
             c_rec.number_format = "R$ #,##0.00"
             c_rec.alignment = Alignment(horizontal="right")
@@ -5856,9 +5984,12 @@ with tab_visao_global:
             pct_n = (v_emp_n / v_rec_n * 100) if v_rec_n > 0 else 0.0
             ws2.cell(row=idx_nc, column=8, value=f"{pct_n:.1f}%").alignment = Alignment(horizontal="center")
             ws2.cell(row=idx_nc, column=9, value=str(nc_obj.get("Seção", ""))).alignment = Alignment(horizontal="center")
-            
+
             for col_i in range(1, 10):
                 ws2.cell(row=idx_nc, column=col_i).border = border_thin
+
+        ws2.auto_filter.ref = f"A3:I{3 + len(ncs_lista)}"
+        ws2.freeze_panes = "A4"
 
         for col_l in ["A", "B", "C", "D", "E", "F", "G", "H", "I"]:
             ws2.column_dimensions[col_l].width = 18
@@ -5869,7 +6000,7 @@ with tab_visao_global:
         return buf_excel_out.getvalue()
 
     def gerar_pdf_anual_completo(om_nome, secao_nome, ano_exercicio, ncs_lista, itens_lista, total_rec, total_emp, saldo_disp, pct_e, tot_itens, tot_qtd, cfg_req):
-        import io, html, datetime
+        import io, html
         from reportlab.lib.pagesizes import landscape, A4
         from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, KeepTogether
         from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -5889,6 +6020,8 @@ with tab_visao_global:
         cor_primaria = colors.HexColor("#1E3A29")
         cor_fundo_cinza = colors.HexColor("#F8FAFC")
         cor_linha = colors.HexColor("#CBD5E1")
+        cor_nc_hdr = colors.HexColor("#D1E7DD")
+        cor_nc_sub = colors.HexColor("#E2EFE7")
 
         style_top1 = ParagraphStyle('Top1', parent=styles['Normal'], fontSize=8.5, fontName='Helvetica-Bold', alignment=1, textColor=colors.HexColor('#475569'))
         style_top2 = ParagraphStyle('Top2', parent=styles['Normal'], fontSize=11, fontName='Helvetica-Bold', alignment=1, textColor=colors.black)
@@ -5897,7 +6030,8 @@ with tab_visao_global:
         style_sub = ParagraphStyle('Sub', parent=styles['Normal'], fontSize=8, alignment=1, textColor=colors.HexColor('#475569'), spaceAfter=8)
 
         style_sec_tit = ParagraphStyle('SecTit', parent=styles['Normal'], fontSize=9, fontName='Helvetica-Bold', textColor=cor_primaria, spaceAfter=4)
-        
+        style_nc_blk = ParagraphStyle('NcBlk', parent=styles['Normal'], fontSize=8, fontName='Helvetica-Bold', textColor=cor_primaria)
+
         style_th = ParagraphStyle('TH', parent=styles['Normal'], fontSize=7.5, fontName='Helvetica-Bold', alignment=1, textColor=colors.white)
         style_td = ParagraphStyle('TD', parent=styles['Normal'], fontSize=7, leading=9, textColor=colors.black)
         style_td_c = ParagraphStyle('TDC', parent=styles['Normal'], fontSize=7, leading=9, alignment=1, textColor=colors.black)
@@ -5913,7 +6047,7 @@ with tab_visao_global:
         story.append(Paragraph(html.escape(f"{om_nome} • {secao_nome}"), style_top3))
         story.append(Spacer(1, 4))
         story.append(Paragraph(f"RELATÓRIO ANUAL DE GESTÃO ORÇAMENTÁRIA E AQUISIÇÕES - EXERCÍCIO {ano_exercicio}", style_titulo))
-        data_emissao = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M")
+        data_emissao = _agora_brasilia().strftime("%d/%m/%Y às %H:%M")
         story.append(Paragraph(f"Documento Consolidado emitido em {data_emissao}", style_sub))
 
         # 2. Resumo de Recursos
@@ -5979,7 +6113,7 @@ with tab_visao_global:
                     Paragraph(f"{p_e:.1f}%", style_td_c),
                     Paragraph(html.escape(str(nc_o.get("Seção", ""))), style_td_c)
                 ])
-            t_ncs = Table(nc_rows, colWidths=[95, 60, 60, 50, 110, 110, 110, 60, 125])
+            t_ncs = Table(nc_rows, colWidths=[95, 60, 60, 50, 110, 110, 110, 60, 125], repeatRows=1)
             t_ncs.setStyle(TableStyle([
                 ('BACKGROUND', (0,0), (-1,0), cor_primaria),
                 ('GRID', (0,0), (-1,-1), 0.5, cor_linha),
@@ -5991,65 +6125,128 @@ with tab_visao_global:
             story.append(t_ncs)
             story.append(Spacer(1, 8))
 
-        # 4. Tabela Completa de Itens Adquiridos no Ano (com Quantidades)
-        story.append(Paragraph(f"3. LISTAGEM COMPLETA DE TODOS OS ITENS ADQUIRIDOS NO ANO ({len(itens_lista)} ITENS • {tot_qtd:,} UNIDADES)", style_sec_tit))
-        itens_rows = [[
-            Paragraph("Item", style_th),
-            Paragraph("NC", style_th),
-            Paragraph("ND", style_th),
-            Paragraph("Subitem", style_th),
-            Paragraph("Descrição do Material / Serviço", style_th),
-            Paragraph("Qtd", style_th),
-            Paragraph("Valor Unit.", style_th),
-            Paragraph("Total (R$)", style_th),
-            Paragraph("Situação", style_th),
-            Paragraph("Fornecedor", style_th),
-            Paragraph("Pregão / Ata", style_th)
-        ]]
-        for it_o in itens_lista:
-            vu = float(it_o.get("Valor Unitário", 0.0))
-            tot = float(it_o.get("Total", 0.0))
-            qtd = int(it_o.get("Qtd", 0))
-            itens_rows.append([
-                Paragraph(str(it_o.get("Item", "")), style_td_c),
-                Paragraph(html.escape(str(it_o.get("NC", ""))), style_td_c),
-                Paragraph(html.escape(str(it_o.get("ND", ""))), style_td_c),
-                Paragraph(html.escape(str(it_o.get("Subitem", ""))), style_td_c),
-                Paragraph(html.escape(str(it_o.get("Nome", ""))), style_td),
-                Paragraph(f"<b>{qtd}</b>", style_td_b_c),
-                Paragraph(f"R$ {vu:,.2f}", style_td_r),
-                Paragraph(f"R$ {tot:,.2f}", style_td_b_r),
-                Paragraph(html.escape(str(it_o.get("Situação", ""))), style_td_c),
-                Paragraph(html.escape(str(it_o.get("Fornecedor", ""))), style_td),
-                Paragraph(html.escape(str(it_o.get("Pregão", ""))), style_td_c)
-            ])
-        
-        # Linha de total geral dos itens
-        itens_rows.append([
-            Paragraph("TOTAL", style_th),
-            Paragraph("", style_th),
-            Paragraph("", style_th),
-            Paragraph("", style_th),
-            Paragraph(f"<b>Total Consolidado ({len(itens_lista)} Itens)</b>", style_th),
-            Paragraph(f"<b>{tot_qtd:,}</b>", style_th),
-            Paragraph("", style_th),
-            Paragraph(f"<b>R$ {total_emp:,.2f}</b>", style_th),
-            Paragraph("", style_th),
-            Paragraph("", style_th),
-            Paragraph("", style_th)
-        ])
+        # 4. Listagem Completa de Itens Adquiridos Separados por Nota de Crédito (NC)
+        story.append(Paragraph(f"3. LISTAGEM DE ITENS ADQUIRIDOS NO ANO SEPARADOS POR NOTA DE CRÉDITO ({len(itens_lista)} ITENS • {tot_qtd:,} UNIDADES)", style_sec_tit))
 
-        t_itens = Table(itens_rows, colWidths=[25, 65, 55, 50, 215, 42, 65, 75, 60, 95, 55], repeatRows=1)
-        t_itens.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,0), cor_primaria),
-            ('BACKGROUND', (0,-1), (-1,-1), cor_primaria),
-            ('GRID', (0,0), (-1,-1), 0.5, cor_linha),
+        nc_meta_pdf = {str(n.get("NC", "")): n for n in (ncs_lista or [])}
+        pdf_itens_nc: Dict[str, List[Dict]] = {}
+        pdf_ordem_ncs: List[str] = []
+        for n_obj in (ncs_lista or []):
+            nc_k = str(n_obj.get("NC", "")).strip()
+            if nc_k and nc_k not in pdf_itens_nc:
+                pdf_itens_nc[nc_k] = []
+                pdf_ordem_ncs.append(nc_k)
+        for it_o in (itens_lista or []):
+            nc_k = str(it_o.get("NC", "")).strip() or "Sem NC"
+            if nc_k not in pdf_itens_nc:
+                pdf_itens_nc[nc_k] = []
+                pdf_ordem_ncs.append(nc_k)
+            pdf_itens_nc[nc_k].append(it_o)
+
+        for nc_k in pdf_ordem_ncs:
+            grupo_pdf = sorted(
+                pdf_itens_nc.get(nc_k, []),
+                key=lambda x: int(x.get("Item", 0)) if str(x.get("Item", "")).isdigit() else 999999
+            )
+            if not grupo_pdf:
+                continue
+            meta_nc = nc_meta_pdf.get(nc_k, {})
+            nd_blk = str(meta_nc.get("ND") or grupo_pdf[0].get("ND") or "-").strip()
+            pi_blk = str(meta_nc.get("PI") or grupo_pdf[0].get("PI") or "-").strip()
+            v_rec_blk = float(meta_nc.get("Valor Recebido") or 0.0)
+            v_emp_blk = float(meta_nc.get("Total Empenhado") or sum(float(x.get("Total", 0.0)) for x in grupo_pdf))
+            v_sal_blk = float(meta_nc.get("Saldo") if meta_nc.get("Saldo") is not None else (v_rec_blk - v_emp_blk))
+            qtd_blk = sum(int(x.get("Qtd", 0)) for x in grupo_pdf)
+
+            t_hdr_nc = Table(
+                [[Paragraph(
+                    html.escape(f"NC {nc_k}  |  ND: {nd_blk}  |  PI: {pi_blk}  |  Concedido: R$ {v_rec_blk:,.2f}  |  Empenhado: R$ {v_emp_blk:,.2f}  |  Saldo: R$ {v_sal_blk:,.2f}"),
+                    style_nc_blk
+                )]],
+                colWidths=[802]
+            )
+            t_hdr_nc.setStyle(TableStyle([
+                ('BACKGROUND', (0,0), (-1,-1), cor_nc_hdr),
+                ('BOX', (0,0), (-1,-1), 0.75, cor_primaria),
+                ('LEFTPADDING', (0,0), (-1,-1), 6),
+                ('TOPPADDING', (0,0), (-1,-1), 3),
+                ('BOTTOMPADDING', (0,0), (-1,-1), 3),
+            ]))
+
+            itens_rows = [[
+                Paragraph("Item", style_th),
+                Paragraph("NC", style_th),
+                Paragraph("ND", style_th),
+                Paragraph("Subitem", style_th),
+                Paragraph("Descrição do Material / Serviço", style_th),
+                Paragraph("Qtd", style_th),
+                Paragraph("Valor Unit.", style_th),
+                Paragraph("Total (R$)", style_th),
+                Paragraph("Situação", style_th),
+                Paragraph("Fornecedor", style_th),
+                Paragraph("Pregão / Ata", style_th)
+            ]]
+            for it_o in grupo_pdf:
+                vu = float(it_o.get("Valor Unitário", 0.0))
+                tot = float(it_o.get("Total", 0.0))
+                qtd = int(it_o.get("Qtd", 0))
+                itens_rows.append([
+                    Paragraph(str(it_o.get("Item", "")), style_td_c),
+                    Paragraph(html.escape(str(it_o.get("NC", ""))), style_td_c),
+                    Paragraph(html.escape(str(it_o.get("ND", ""))), style_td_c),
+                    Paragraph(html.escape(str(it_o.get("Subitem", ""))), style_td_c),
+                    Paragraph(html.escape(str(it_o.get("Nome", ""))), style_td),
+                    Paragraph(f"<b>{qtd}</b>", style_td_b_c),
+                    Paragraph(f"R$ {vu:,.2f}", style_td_r),
+                    Paragraph(f"R$ {tot:,.2f}", style_td_b_r),
+                    Paragraph(html.escape(str(it_o.get("Situação", ""))), style_td_c),
+                    Paragraph(html.escape(str(it_o.get("Fornecedor", ""))), style_td),
+                    Paragraph(html.escape(str(it_o.get("Pregão", ""))), style_td_c)
+                ])
+
+            itens_rows.append([
+                Paragraph("SUB", style_td_b_c),
+                Paragraph(html.escape(nc_k), style_td_b_c),
+                Paragraph("", style_td_c),
+                Paragraph("", style_td_c),
+                Paragraph(f"<b>Subtotal NC {html.escape(nc_k)} ({len(grupo_pdf)} itens)</b>", style_td),
+                Paragraph(f"<b>{qtd_blk:,}</b>", style_td_b_c),
+                Paragraph("", style_td_r),
+                Paragraph(f"<b>R$ {v_emp_blk:,.2f}</b>", style_td_b_r),
+                Paragraph("", style_td_c),
+                Paragraph("", style_td),
+                Paragraph("", style_td_c)
+            ])
+
+            t_nc_itens = Table(itens_rows, colWidths=[25, 65, 55, 50, 215, 42, 65, 75, 60, 95, 55], repeatRows=1)
+            t_nc_itens.setStyle(TableStyle([
+                ('BACKGROUND', (0,0), (-1,0), cor_primaria),
+                ('BACKGROUND', (0,-1), (-1,-1), cor_nc_sub),
+                ('GRID', (0,0), (-1,-1), 0.5, cor_linha),
+                ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
+                ('ROWBACKGROUNDS', (0,1), (-1,-2), [colors.white, cor_fundo_cinza]),
+                ('TOPPADDING', (0,0), (-1,-1), 2),
+                ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+            ]))
+            story.append(t_hdr_nc)
+            story.append(t_nc_itens)
+            story.append(Spacer(1, 7))
+
+        # Linha final de Total Geral Consolidado
+        t_tot_geral = Table([[
+            Paragraph("TOTAL GERAL CONSOLIDADO", style_th),
+            Paragraph(f"<b>{len(itens_lista)} Itens</b>", style_th),
+            Paragraph(f"<b>{tot_qtd:,} Unidades</b>", style_th),
+            Paragraph(f"<b>R$ {total_emp:,.2f}</b>", style_th)
+        ]], colWidths=[410, 120, 120, 152])
+        t_tot_geral.setStyle(TableStyle([
+            ('BACKGROUND', (0,0), (-1,-1), cor_primaria),
+            ('GRID', (0,0), (-1,-1), 0.5, cor_primaria),
             ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-            ('ROWBACKGROUNDS', (0,1), (-1,-2), [colors.white, cor_fundo_cinza]),
-            ('TOPPADDING', (0,0), (-1,-1), 2),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2),
+            ('TOPPADDING', (0,0), (-1,-1), 4),
+            ('BOTTOMPADDING', (0,0), (-1,-1), 4),
         ]))
-        story.append(t_itens)
+        story.append(t_tot_geral)
         story.append(Spacer(1, 14))
 
         # 5. Assinaturas
@@ -6143,8 +6340,7 @@ with tab_visao_global:
     # VISUALIZAÇÃO DO RELATÓRIO ANUAL OFICIAL (DOCUMENTO EXECUTIVO / IMPRESSÃO)
     # =========================================================================
     if st.session_state.get("exibir_relatorio_anual", False):
-        import datetime
-        data_hora_emissao = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M")
+        data_hora_emissao = _agora_brasilia().strftime("%d/%m/%Y às %H:%M")
         
         # Banner executivo (sem nenhum onclick inline no HTML para evitar erro #231 do React)
         st.markdown(f"""
@@ -6292,9 +6488,16 @@ with tab_visao_global:
         """, unsafe_allow_html=True)
 
         if not df_itens_ano.empty:
-            filtro_busca_item = st.text_input("🔍 Filtrar itens do relatório anual por nome, fornecedor ou pregão:", placeholder="Digite para filtrar itens...", key="busca_itens_relatorio_anual")
-            
+            col_f1, col_f2 = st.columns([1.3, 2.7])
+            with col_f1:
+                ncs_opcoes_rel = ["Todas as NCs"] + sorted(df_itens_ano["NC"].astype(str).unique().tolist())
+                nc_filtro_rel = st.selectbox("📑 Filtrar por Nota de Crédito (NC):", ncs_opcoes_rel, key="filtro_nc_relatorio_anual")
+            with col_f2:
+                filtro_busca_item = st.text_input("🔍 Filtrar itens por nome, fornecedor ou pregão:", placeholder="Digite para filtrar itens...", key="busca_itens_relatorio_anual")
+
             df_itens_filtrado = df_itens_ano.copy()
+            if nc_filtro_rel != "Todas as NCs":
+                df_itens_filtrado = df_itens_filtrado[df_itens_filtrado["NC"].astype(str) == nc_filtro_rel]
             if filtro_busca_item.strip():
                 termo = filtro_busca_item.strip().lower()
                 df_itens_filtrado = df_itens_filtrado[
@@ -6435,7 +6638,7 @@ with tab_consulta_pregoes:
     with col_u1:
         uasg_busca = st.text_input("Código da UASG:", value="160001", max_chars=6, key="input_uasg_pregoes")
     with col_u2:
-        ano_now = datetime.datetime.now().year
+        ano_now = int(_ano_calendario_atual())
         lista_exercicios = [str(ano_now + 1)] + [str(ano_now - i) for i in range(6)]
         anos_pregoes = st.multiselect(
             "Exercícios (Início da Vigência das Atas):",
