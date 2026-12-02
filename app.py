@@ -5686,12 +5686,25 @@ with tab_visao_global:
         ws = wb.active
         ws.title = "Itens Adquiridos"
         ws.views.sheetView[0].showGridLines = True
+        ws.sheet_properties.outlinePr.summaryBelow = True
 
         cor_militar = "1E3A29"
-        cor_militar_claro = "E8F5E9"
-        cor_grupo_alt = "EFF6F1"
         cor_nc_banner = "D1E7DD"
         cor_nc_subtotal = "E2EFE7"
+
+        # Paleta de 10 faixas bem distintas por NC (mantém a separação visual clara mesmo quando o AutoFiltro oculta banners/espaços)
+        paleta_ncs = [
+            {"row": "E2F3E7", "badge": "A7DFB9", "badge_txt": "14532D"},  # Verde Menta
+            {"row": "DCEEFB", "badge": "93C5FD", "badge_txt": "1E3A8A"},  # Azul Celeste
+            {"row": "FEF3C7", "badge": "FCD34D", "badge_txt": "78350F"},  # Âmbar Suave
+            {"row": "F3E8FF", "badge": "D8B4FE", "badge_txt": "581C87"},  # Lilás Lavanda
+            {"row": "CFFAFE", "badge": "67E8F9", "badge_txt": "164E63"},  # Ciano Água
+            {"row": "FFEDD5", "badge": "FDBA74", "badge_txt": "7C2D12"},  # Pêssego
+            {"row": "FCE7F3", "badge": "F9A8D4", "badge_txt": "831843"},  # Rosa Suave
+            {"row": "E0E7FF", "badge": "A5B4FC", "badge_txt": "312E81"},  # Índigo
+            {"row": "ECFCCB", "badge": "BEF264", "badge_txt": "365314"},  # Oliva Claro
+            {"row": "E2E8F0", "badge": "94A3B8", "badge_txt": "0F172A"},  # Cinza Azulado
+        ]
 
         font_titulo = Font(name="Arial", size=13, bold=True, color=cor_militar)
         font_subtitulo = Font(name="Arial", size=11, bold=True, color="1E293B")
@@ -5705,20 +5718,17 @@ with tab_visao_global:
         font_total = Font(name="Arial", size=10, bold=True, color="000000")
 
         fill_header = PatternFill(start_color=cor_militar, end_color=cor_militar, fill_type="solid")
-        fill_grupo_par = PatternFill(start_color=cor_grupo_alt, end_color=cor_grupo_alt, fill_type="solid")
-        fill_grupo_impar = PatternFill(start_color="FFFFFF", end_color="FFFFFF", fill_type="solid")
         fill_card = PatternFill(start_color="F1F5F9", end_color="F1F5F9", fill_type="solid")
-        fill_qtd = PatternFill(start_color=cor_militar_claro, end_color=cor_militar_claro, fill_type="solid")
         fill_nc_banner = PatternFill(start_color=cor_nc_banner, end_color=cor_nc_banner, fill_type="solid")
         fill_nc_sub = PatternFill(start_color=cor_nc_subtotal, end_color=cor_nc_subtotal, fill_type="solid")
 
-        side_thin = Side(style="thin", color="CBD5E1")
+        side_thin = Side(style="thin", color="94A3B8")
         side_sep_top = Side(style="medium", color=cor_militar)
         border_thin = Border(left=side_thin, right=side_thin, top=side_thin, bottom=side_thin)
         border_nc_banner = Border(left=side_thin, right=side_thin, top=side_sep_top, bottom=side_thin)
-        border_nc_first = Border(left=side_thin, right=side_thin, top=Side(style="thin", color=cor_militar), bottom=side_thin)
-        border_nc_last = Border(left=side_thin, right=side_thin, top=side_thin, bottom=Side(style="thin", color=cor_militar))
-        border_nc_single = Border(left=side_thin, right=side_thin, top=Side(style="thin", color=cor_militar), bottom=Side(style="thin", color=cor_militar))
+        border_nc_first = Border(left=side_thin, right=side_thin, top=side_sep_top, bottom=side_thin)
+        border_nc_last = Border(left=side_thin, right=side_thin, top=side_thin, bottom=side_sep_top)
+        border_nc_single = Border(left=side_thin, right=side_thin, top=side_sep_top, bottom=side_sep_top)
         border_nc_sub = Border(left=side_thin, right=side_thin, top=side_thin, bottom=side_sep_top)
         border_total = Border(
             top=Side(style="thin", color="000000"),
@@ -5773,7 +5783,7 @@ with tab_visao_global:
             c.border = border_thin
         ws.row_dimensions[8].height = 28
 
-        # 4. Agrupamento por NC mantendo separação própria (inclusive ao aplicar filtros na linha verde)
+        # 4. Agrupamento por NC mantendo separação própria (e faixa colorida distinta por NC que sobrevive a qualquer AutoFiltro)
         nc_meta_map = {str(n.get("NC", "")): n for n in (ncs_lista or [])}
         itens_por_nc: Dict[str, List[Dict]] = {}
         ordem_ncs: List[str] = []
@@ -5803,8 +5813,14 @@ with tab_visao_global:
             pi_blk = str(meta_nc.get("PI") or grupo_itens[0].get("PI") or "-").strip()
             sec_blk = str(meta_nc.get("Seção") or grupo_itens[0].get("Seção") or secao_nome).strip()
             v_rec_blk = float(meta_nc.get("Valor Recebido") or 0.0)
-            v_emp_blk = float(meta_nc.get("Total Empenhado") or sum(float(x.get("Total", 0.0)) for x in grupo_itens))
+            v_emp_itens = sum(float(x.get("Total", 0.0)) for x in grupo_itens)
+            v_emp_blk = float(meta_nc.get("Total Empenhado") or v_emp_itens)
             v_sal_blk = float(meta_nc.get("Saldo") if meta_nc.get("Saldo") is not None else (v_rec_blk - v_emp_blk))
+
+            tema_nc = paleta_ncs[idx_nc_blk % len(paleta_ncs)]
+            fill_nc_grupo = PatternFill(start_color=tema_nc["row"], end_color=tema_nc["row"], fill_type="solid")
+            fill_nc_badge = PatternFill(start_color=tema_nc["badge"], end_color=tema_nc["badge"], fill_type="solid")
+            font_nc_badge = Font(name="Arial", size=9.5, bold=True, color=tema_nc["badge_txt"])
 
             # Linha Banner Separadora da NC (sem mesclar células para preservar o AutoFiltro intacto)
             ws.cell(row=linha_atual, column=1, value="NC").alignment = Alignment(horizontal="center", vertical="center")
@@ -5820,21 +5836,19 @@ with tab_visao_global:
             ws.cell(row=linha_atual, column=15, value=sec_blk).alignment = Alignment(horizontal="center", vertical="center")
             for col_i in range(1, 16):
                 c_b = ws.cell(row=linha_atual, column=col_i)
-                c_b.font = font_nc_banner
-                c_b.fill = fill_nc_banner
+                c_b.font = font_nc_badge if col_i == 2 else font_nc_banner
+                c_b.fill = fill_nc_badge if col_i == 2 else fill_nc_banner
                 c_b.border = border_nc_banner
             ws.row_dimensions[linha_atual].height = 22
             linha_atual += 1
 
             linha_ini_nc = linha_atual
-            fill_nc_grupo = fill_grupo_impar if idx_nc_blk % 2 == 0 else fill_grupo_par
             qtd_itens_blk = len(grupo_itens)
 
             for pos_it, it in enumerate(grupo_itens):
                 ws.cell(row=linha_atual, column=1, value=it.get("Item", pos_it + 1)).alignment = Alignment(horizontal="center", vertical="center")
                 c_nc_cell = ws.cell(row=linha_atual, column=2, value=str(it.get("NC", nc_k)))
                 c_nc_cell.alignment = Alignment(horizontal="center", vertical="center")
-                c_nc_cell.font = Font(name="Arial", size=9, bold=True, color=cor_militar)
 
                 ws.cell(row=linha_atual, column=3, value=str(it.get("ND", nd_blk))).alignment = Alignment(horizontal="center", vertical="center")
                 ws.cell(row=linha_atual, column=4, value=str(it.get("PI", pi_blk))).alignment = Alignment(horizontal="center", vertical="center")
@@ -5845,7 +5859,6 @@ with tab_visao_global:
 
                 c_qtd = ws.cell(row=linha_atual, column=7, value=int(it.get("Qtd", 0)))
                 c_qtd.font = font_item_qtd
-                c_qtd.fill = fill_qtd
                 c_qtd.alignment = Alignment(horizontal="center", vertical="center")
                 c_qtd.number_format = "#,##0"
 
@@ -5877,9 +5890,14 @@ with tab_visao_global:
                 for col_i in range(1, 16):
                     cell_i = ws.cell(row=linha_atual, column=col_i)
                     cell_i.border = borda_it
-                    if col_i != 7:
+                    if col_i == 2:
+                        cell_i.fill = fill_nc_badge
+                        cell_i.font = font_nc_badge
+                    else:
                         cell_i.fill = fill_nc_grupo
 
+                ws.row_dimensions[linha_atual].outline_level = 1
+                ws.row_dimensions[linha_atual].height = 20
                 linha_atual += 1
 
             linha_fim_nc = linha_atual - 1
@@ -5902,8 +5920,8 @@ with tab_visao_global:
             ws.cell(row=linha_atual, column=15, value=sec_blk).alignment = Alignment(horizontal="center", vertical="center")
             for col_i in range(1, 16):
                 c_s = ws.cell(row=linha_atual, column=col_i)
-                c_s.font = font_nc_sub
-                c_s.fill = fill_nc_sub
+                c_s.font = font_nc_badge if col_i == 2 else font_nc_sub
+                c_s.fill = fill_nc_badge if col_i == 2 else fill_nc_sub
                 c_s.border = border_nc_sub
             ws.row_dimensions[linha_atual].height = 20
             ultima_linha_dados = linha_atual
@@ -5911,7 +5929,7 @@ with tab_visao_global:
 
             # Linha espaçadora visual entre NCs (dentro do AutoFilter explícito, sem interromper o filtro)
             if idx_nc_blk < len(ncs_com_itens) - 1:
-                ws.row_dimensions[linha_atual].height = 9
+                ws.row_dimensions[linha_atual].height = 10
                 ultima_linha_dados = linha_atual
                 linha_atual += 1
 
@@ -5941,8 +5959,8 @@ with tab_visao_global:
         ws.freeze_panes = "A9"
 
         larguras = {
-            "A": 10, "B": 17, "C": 12, "D": 12, "E": 12,
-            "F": 48, "G": 18, "H": 18, "I": 18, "J": 18,
+            "A": 10, "B": 18, "C": 12, "D": 12, "E": 12,
+            "F": 48, "G": 18, "H": 18, "I": 18, "J": 20,
             "K": 28, "L": 20, "M": 14, "N": 14, "O": 14
         }
         for col_l, w in larguras.items():
@@ -6154,13 +6172,14 @@ with tab_visao_global:
             nd_blk = str(meta_nc.get("ND") or grupo_pdf[0].get("ND") or "-").strip()
             pi_blk = str(meta_nc.get("PI") or grupo_pdf[0].get("PI") or "-").strip()
             v_rec_blk = float(meta_nc.get("Valor Recebido") or 0.0)
-            v_emp_blk = float(meta_nc.get("Total Empenhado") or sum(float(x.get("Total", 0.0)) for x in grupo_pdf))
+            v_emp_sub_pdf = sum(float(x.get("Total", 0.0)) for x in grupo_pdf)
+            v_emp_blk = float(meta_nc.get("Total Empenhado") or v_emp_sub_pdf)
             v_sal_blk = float(meta_nc.get("Saldo") if meta_nc.get("Saldo") is not None else (v_rec_blk - v_emp_blk))
             qtd_blk = sum(int(x.get("Qtd", 0)) for x in grupo_pdf)
 
             t_hdr_nc = Table(
                 [[Paragraph(
-                    html.escape(f"NC {nc_k}  |  ND: {nd_blk}  |  PI: {pi_blk}  |  Concedido: R$ {v_rec_blk:,.2f}  |  Empenhado: R$ {v_emp_blk:,.2f}  |  Saldo: R$ {v_sal_blk:,.2f}"),
+                    html.escape(f"NC {nc_k}  |  ND: {nd_blk}  |  PI: {pi_blk}  |  Concedido: R$ {v_rec_blk:,.2f}  |  Empenhado NC: R$ {v_emp_blk:,.2f}  |  Saldo: R$ {v_sal_blk:,.2f}"),
                     style_nc_blk
                 )]],
                 colWidths=[802]
@@ -6212,7 +6231,7 @@ with tab_visao_global:
                 Paragraph(f"<b>Subtotal NC {html.escape(nc_k)} ({len(grupo_pdf)} itens)</b>", style_td),
                 Paragraph(f"<b>{qtd_blk:,}</b>", style_td_b_c),
                 Paragraph("", style_td_r),
-                Paragraph(f"<b>R$ {v_emp_blk:,.2f}</b>", style_td_b_r),
+                Paragraph(f"<b>R$ {v_emp_sub_pdf:,.2f}</b>", style_td_b_r),
                 Paragraph("", style_td_c),
                 Paragraph("", style_td),
                 Paragraph("", style_td_c)
@@ -6488,16 +6507,21 @@ with tab_visao_global:
         """, unsafe_allow_html=True)
 
         if not df_itens_ano.empty:
-            col_f1, col_f2 = st.columns([1.3, 2.7])
+            col_f1, col_f2, col_f3 = st.columns([1.1, 1.1, 1.8])
             with col_f1:
                 ncs_opcoes_rel = ["Todas as NCs"] + sorted(df_itens_ano["NC"].astype(str).unique().tolist())
-                nc_filtro_rel = st.selectbox("📑 Filtrar por Nota de Crédito (NC):", ncs_opcoes_rel, key="filtro_nc_relatorio_anual")
+                nc_filtro_rel = st.selectbox("📑 Nota de Crédito (NC):", ncs_opcoes_rel, key="filtro_nc_relatorio_anual")
             with col_f2:
-                filtro_busca_item = st.text_input("🔍 Filtrar itens por nome, fornecedor ou pregão:", placeholder="Digite para filtrar itens...", key="busca_itens_relatorio_anual")
+                sit_opcoes_rel = ["Todas as Situações"] + sorted(df_itens_ano["Situação"].astype(str).unique().tolist())
+                sit_filtro_rel = st.selectbox("📌 Situação:", sit_opcoes_rel, key="filtro_sit_relatorio_anual")
+            with col_f3:
+                filtro_busca_item = st.text_input("🔍 Buscar item, fornecedor ou pregão:", placeholder="Digite para filtrar itens...", key="busca_itens_relatorio_anual")
 
             df_itens_filtrado = df_itens_ano.copy()
             if nc_filtro_rel != "Todas as NCs":
                 df_itens_filtrado = df_itens_filtrado[df_itens_filtrado["NC"].astype(str) == nc_filtro_rel]
+            if sit_filtro_rel != "Todas as Situações":
+                df_itens_filtrado = df_itens_filtrado[df_itens_filtrado["Situação"].astype(str) == sit_filtro_rel]
             if filtro_busca_item.strip():
                 termo = filtro_busca_item.strip().lower()
                 df_itens_filtrado = df_itens_filtrado[
@@ -6507,21 +6531,97 @@ with tab_visao_global:
                     df_itens_filtrado["Pregão"].astype(str).str.lower().str.contains(termo)
                 ]
 
-            df_itens_exibir = df_itens_filtrado.copy()
-            df_itens_exibir["Valor Unitário (R$)"] = df_itens_exibir["Valor Unitário"].apply(lambda x: f"R$ {x:,.2f}")
-            df_itens_exibir["Total (R$)"] = df_itens_exibir["Total"].apply(lambda x: f"R$ {x:,.2f}")
-            
-            colunas_itens_view = ["Item", "NC", "ND", "Subitem", "Nome", "Qtd", "Valor Unitário (R$)", "Total (R$)", "Situação", "Fornecedor", "CNPJ", "Pregão", "Ata"]
-            if "Seção" in df_itens_exibir.columns and tipo_perfil == "Fiscal":
-                colunas_itens_view.insert(2, "Seção")
-            
-            st.dataframe(df_itens_exibir[colunas_itens_view], use_container_width=True, hide_index=True)
+            tem_filtro_ativo_rel = (nc_filtro_rel != "Todas as NCs") or (sit_filtro_rel != "Todas as Situações") or bool(filtro_busca_item.strip())
+            if tem_filtro_ativo_rel and not df_itens_filtrado.empty:
+                itens_filtrados_lista = df_itens_filtrado.to_dict("records")
+                ncs_filtradas_nomes = set(df_itens_filtrado["NC"].astype(str).tolist())
+                ncs_filtradas_lista = [n for n in lista_ncs_ano if str(n.get("NC", "")) in ncs_filtradas_nomes]
+                tot_itens_f = len(itens_filtrados_lista)
+                tot_qtd_f = int(df_itens_filtrado["Qtd"].sum())
+                tot_emp_f = float(df_itens_filtrado["Total"].sum())
+                tot_rec_f = sum(float(n.get("Valor Recebido", 0.0)) for n in ncs_filtradas_lista)
+                sal_f = tot_rec_f - sum(float(n.get("Total Empenhado", 0.0)) for n in ncs_filtradas_lista)
+                pct_f = (tot_emp_f / tot_rec_f * 100) if tot_rec_f > 0 else 0.0
+
+                b64_xls_f = ""
+                b64_pdf_f = ""
+                try:
+                    bytes_xls_f = gerar_excel_anual_completo(
+                        om_user, secao_ativa, ano_selecionado,
+                        ncs_filtradas_lista, itens_filtrados_lista,
+                        tot_rec_f, tot_emp_f, sal_f, pct_f, tot_itens_f, tot_qtd_f
+                    )
+                    if bytes_xls_f:
+                        b64_xls_f = base64.b64encode(bytes_xls_f).decode("utf-8")
+                    cfg_req_f = banco_dados.get("CONFIG_REQUISICAO", {}) if isinstance(banco_dados, dict) else {}
+                    bytes_pdf_f = gerar_pdf_anual_completo(
+                        om_user, secao_ativa, ano_selecionado,
+                        ncs_filtradas_lista, itens_filtrados_lista,
+                        tot_rec_f, tot_emp_f, sal_f, pct_f, tot_itens_f, tot_qtd_f, cfg_req_f
+                    )
+                    if bytes_pdf_f:
+                        b64_pdf_f = base64.b64encode(bytes_pdf_f).decode("utf-8")
+                except Exception as e_filt_exp:
+                    print("Erro ao gerar exportação filtrada:", e_filt_exp)
+
+                col_exp_f1, col_exp_f2 = st.columns(2)
+                with col_exp_f1:
+                    if b64_xls_f:
+                        nome_xls_f = f"Relatorio_Filtrado_{ano_selecionado}_{om_user}.xlsx".replace(" ", "_").replace("º", "o").replace("/", "_")
+                        st.markdown(f"""
+                        <a href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,{b64_xls_f}" download="{nome_xls_f}"
+                           style="display: flex; align-items: center; justify-content: center; gap: 6px; background-color: #2563eb; color: #ffffff !important; font-weight: 700; font-size: 13px; padding: 0 12px; height: 38px; border-radius: 8px; text-decoration: none; border: 1px solid #1d4ed8; width: 100%; box-sizing: border-box;">
+                           📊 Baixar Excel Filtrado ({tot_itens_f} itens separados por NC)
+                        </a>
+                        """, unsafe_allow_html=True)
+                with col_exp_f2:
+                    if b64_pdf_f:
+                        nome_pdf_f = f"Relatorio_Filtrado_{ano_selecionado}_{om_user}.pdf".replace(" ", "_").replace("º", "o").replace("/", "_")
+                        st.markdown(f"""
+                        <a href="data:application/pdf;base64,{b64_pdf_f}" download="{nome_pdf_f}"
+                           style="display: flex; align-items: center; justify-content: center; gap: 6px; background-color: #1e3a29; color: #ffffff !important; font-weight: 700; font-size: 13px; padding: 0 12px; height: 38px; border-radius: 8px; text-decoration: none; border: 1px solid #14271c; width: 100%; box-sizing: border-box;">
+                           📥 Baixar PDF Filtrado ({tot_itens_f} itens separados por NC)
+                        </a>
+                        """, unsafe_allow_html=True)
+
+            # Exibição na tela separada por Nota de Crédito
+            if df_itens_filtrado.empty:
+                st.info("Nenhum item encontrado com os filtros aplicados.")
+            nc_meta_tela = {str(n.get("NC", "")): n for n in lista_ncs_ano}
+            ordem_tela = [str(n.get("NC", "")) for n in lista_ncs_ano if str(n.get("NC", "")) in df_itens_filtrado["NC"].astype(str).values]
+            for nc_extra in df_itens_filtrado["NC"].astype(str).unique():
+                if nc_extra not in ordem_tela:
+                    ordem_tela.append(nc_extra)
+
+            for nc_t in ordem_tela:
+                df_nc_sub = df_itens_filtrado[df_itens_filtrado["NC"].astype(str) == nc_t].copy()
+                if df_nc_sub.empty:
+                    continue
+                meta_t = nc_meta_tela.get(nc_t, {})
+                nd_t = str(meta_t.get("ND") or df_nc_sub["ND"].iloc[0])
+                pi_t = str(meta_t.get("PI") or df_nc_sub["PI"].iloc[0])
+                qtd_t = int(df_nc_sub["Qtd"].sum())
+                tot_t = float(df_nc_sub["Total"].sum())
+                st.markdown(f"""
+                <div style="background: #142b1e; border-left: 5px solid #22c55e; border-radius: 6px; padding: 8px 14px; margin-top: 12px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                    <span style="font-weight: 800; color: #86efac; font-size: 13px;">📑 NC {html.escape(nc_t)} &nbsp;|&nbsp; ND: {html.escape(nd_t)} &nbsp;|&nbsp; PI: {html.escape(pi_t)}</span>
+                    <span style="font-weight: 700; color: #f8fafc; font-size: 12px;">{len(df_nc_sub)} itens • {qtd_t:,} unid. • Subtotal: R$ {tot_t:,.2f}</span>
+                </div>
+                """, unsafe_allow_html=True)
+
+                df_nc_exibir = df_nc_sub.copy()
+                df_nc_exibir["Valor Unitário (R$)"] = df_nc_exibir["Valor Unitário"].apply(lambda x: f"R$ {x:,.2f}")
+                df_nc_exibir["Total (R$)"] = df_nc_exibir["Total"].apply(lambda x: f"R$ {x:,.2f}")
+                colunas_itens_view = ["Item", "NC", "ND", "Subitem", "Nome", "Qtd", "Valor Unitário (R$)", "Total (R$)", "Situação", "Fornecedor", "CNPJ", "Pregão", "Ata"]
+                if "Seção" in df_nc_exibir.columns and tipo_perfil == "Fiscal":
+                    colunas_itens_view.insert(2, "Seção")
+                st.dataframe(df_nc_exibir[colunas_itens_view], use_container_width=True, hide_index=True)
 
             # Totalizador de quantidades e valores
             qtd_filtrada = int(df_itens_filtrado["Qtd"].sum())
             total_filtrado = float(df_itens_filtrado["Total"].sum())
             st.markdown(f"""
-            <div style="display: flex; justify-content: flex-end; gap: 24px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px 20px; margin-top: 10px; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: flex-end; gap: 24px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px 20px; margin-top: 14px; margin-bottom: 20px;">
                 <div><span style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Total de Itens:</span> <span style="font-size: 16px; font-weight: 800; color: #f8fafc;">{len(df_itens_filtrado)} itens</span></div>
                 <div><span style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Total de Quantidades (Unidades):</span> <span style="font-size: 16px; font-weight: 800; color: #f8fafc;">{qtd_filtrada:,} unid.</span></div>
                 <div><span style="font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase;">Valor Total Financeiro:</span> <span style="font-size: 16px; font-weight: 800; color: #4ade80;">R$ {total_filtrado:,.2f}</span></div>
