@@ -1,9 +1,10 @@
 {
   "metadata": {
-    "timestamp": "20260927_085432",
-    "data_hora": "27/09/2026 08:54:33",
+    "timestamp": "20261213_165902",
+    "data_hora": "13/12/2026 16:59:03",
+    "versao_sistema": "1.0",
     "total_usuarios": 6,
-    "total_secoes": 4
+    "total_secoes": 5
   },
   "tabelas": {
     "usuarios": [
@@ -52,6 +53,16 @@
     ],
     "dados": [
       {
+        "id": "13RCMEC_CFGS",
+        "ncs": {
+          "2026NC000512": {
+            "nd": "52",
+            "itens": [],
+            "valor_recebido": 4000.0
+          }
+        }
+      },
+      {
         "id": "23º BI_CFGS",
         "ncs": {
           "2026NC INGLÊS": {
@@ -97,6 +108,28 @@
             ],
             "valor_recebido": 1995.0
           },
+          "2026NCROUPADQBRN": {
+            "nd": "309030",
+            "pi": "C4NEASCAPE",
+            "itens": [
+              {
+                "Ata": "",
+                "Qtd": 40,
+                "CNPJ": "NÃO INFORMADO",
+                "Item": 1,
+                "Nome": "Roupa DQBRN",
+                "UASG": "160440",
+                "_uid": "it_2026NCROUPADQBRN_0_bde65f",
+                "Total": 5260.0,
+                "Pregão": "",
+                "Subitem": "23",
+                "Fornecedor": "NÃO INFORMADO",
+                "Situação": "Recebido",
+                "Valor Unitário": 131.5
+              }
+            ],
+            "valor_recebido": 5260.0
+          },
           "CONFIG_REQUISICAO": {
             "od_nome": "ALAN RODRIGUES DOS SANTOS",
             "cidade_om": "Blumenau-SC",
@@ -118,6 +151,7 @@
                 "Item": 1,
                 "Nome": "Coletâneas",
                 "UASG": "160440",
+                "_uid": "it_2026NC COLETÂNEAS_0_1682a0",
                 "Total": 17595.0,
                 "Pregão": "",
                 "Subitem": "",
@@ -199,7 +233,7 @@
                 "Pregão": "90013/2025",
                 "Subitem": "42",
                 "Fornecedor": "E. TRIPODE INDUSTRIA E COMERCIO DE MOVEIS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 3770
               },
               {
@@ -214,7 +248,7 @@
                 "Pregão": "90002/2025",
                 "Subitem": "42",
                 "Fornecedor": "ESCRIBLU COMERCIO DE MOVEIS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 884.84
               }
             ],
@@ -236,7 +270,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "12",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 56.39
               },
               {
@@ -251,7 +285,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "12",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 79.48
               },
               {
@@ -266,7 +300,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "24",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 63.37
               },
               {
@@ -281,7 +315,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "24",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 157.05
               },
               {
@@ -296,7 +330,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "27",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 41.2
               },
               {
@@ -311,7 +345,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "16",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 47.09
               },
               {
@@ -326,7 +360,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "12",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 50.71
               },
               {
@@ -341,7 +375,7 @@
                 "Pregão": "90005/2026",
                 "Subitem": "24",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA 2",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 22.29
               }
             ],
@@ -387,7 +421,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "16",
                 "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 47.09
               },
               {
@@ -402,7 +436,7 @@
                 "Pregão": "90007/2025",
                 "Subitem": "22",
                 "Fornecedor": "EMPORIUM FOR HOME LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 367.0
               },
               {
@@ -417,7 +451,7 @@
                 "Pregão": "90007/2025",
                 "Subitem": "01",
                 "Fornecedor": "EMPORIUM FOR HOME LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 28.0
               },
               {
@@ -432,7 +466,7 @@
                 "Pregão": "90005/2026",
                 "Subitem": "24",
                 "Fornecedor": "L CORREA MENDES",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 168.8
               },
               {
@@ -447,7 +481,7 @@
                 "Pregão": "90010/2025",
                 "Subitem": "27",
                 "Fornecedor": "T2R COMERCIO DE ARTIGOS ESPORTIVOS E SERVICOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 398.0
               },
               {
@@ -462,7 +496,7 @@
                 "Pregão": "90007/2025",
                 "Subitem": "22",
                 "Fornecedor": "UNNIROYAL QUIMICA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 13.5
               }
             ],
@@ -479,6 +513,7 @@
                 "Item": 1,
                 "Nome": "Sabonete Liquido",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_0_b8af1b",
                 "Total": 292.0,
                 "Pregão": "",
                 "Subitem": "22",
@@ -493,6 +528,7 @@
                 "Item": 1,
                 "Nome": "Desinfetante",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_1_def1c3",
                 "Total": 315.18,
                 "Pregão": "",
                 "Subitem": "22",
@@ -507,6 +543,7 @@
                 "Item": 1,
                 "Nome": "Detergente",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_2_c5f20b",
                 "Total": 98.4,
                 "Pregão": "",
                 "Subitem": "22",
@@ -521,6 +558,7 @@
                 "Item": 1,
                 "Nome": "Saco Lixo",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_3_2ad3ff",
                 "Total": 650.0,
                 "Pregão": "",
                 "Subitem": "27",
@@ -535,6 +573,7 @@
                 "Item": 1,
                 "Nome": "Papel Higiênico",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_4_b5ea47",
                 "Total": 998.0,
                 "Pregão": "",
                 "Subitem": "22",
@@ -549,6 +588,7 @@
                 "Item": 1,
                 "Nome": "Copo Descartável",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_5_eccab7",
                 "Total": 550.0,
                 "Pregão": "",
                 "Subitem": "21",
@@ -563,6 +603,7 @@
                 "Item": 1,
                 "Nome": "Bombona",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_6_c6c6ac",
                 "Total": 660.0,
                 "Pregão": "",
                 "Subitem": "",
@@ -577,6 +618,7 @@
                 "Item": 1,
                 "Nome": "Amaciante",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_7_72dbaf",
                 "Total": 750.0,
                 "Pregão": "",
                 "Subitem": "22",
@@ -591,6 +633,7 @@
                 "Item": 1,
                 "Nome": "Agua Sanitária",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_8_478f05",
                 "Total": 500.0,
                 "Pregão": "",
                 "Subitem": "22",
@@ -605,6 +648,7 @@
                 "Item": 1,
                 "Nome": "A4",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_9_e6dae4",
                 "Total": 954.8000000000001,
                 "Pregão": "",
                 "Subitem": "16",
@@ -619,6 +663,7 @@
                 "Item": 1,
                 "Nome": "Tonner",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_10_a614f3",
                 "Total": 246.0,
                 "Pregão": "",
                 "Subitem": "",
@@ -633,6 +678,7 @@
                 "Item": 1,
                 "Nome": "Poleoseal",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_11_c50fc5",
                 "Total": 238.64999999999998,
                 "Pregão": "",
                 "Subitem": "",
@@ -647,6 +693,7 @@
                 "Item": 1,
                 "Nome": "Envelope",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_12_99ec0d",
                 "Total": 252.0,
                 "Pregão": "",
                 "Subitem": "16",
@@ -661,6 +708,7 @@
                 "Item": 1,
                 "Nome": "Colete Salva-Vidas",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_13_23ce4e",
                 "Total": 1455.3,
                 "Pregão": "",
                 "Subitem": "28",
@@ -675,6 +723,7 @@
                 "Item": 1,
                 "Nome": "Cadeado",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_14_7e5f96",
                 "Total": 520.0,
                 "Pregão": "",
                 "Subitem": "28",
@@ -689,6 +738,7 @@
                 "Item": 1,
                 "Nome": "Protetor Auricular",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_15_92f8de",
                 "Total": 231.99999999999997,
                 "Pregão": "",
                 "Subitem": "28",
@@ -703,6 +753,7 @@
                 "Item": 1,
                 "Nome": "Oculos EPI",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_16_e032a5",
                 "Total": 100.8,
                 "Pregão": "",
                 "Subitem": "28",
@@ -717,6 +768,7 @@
                 "Item": 1,
                 "Nome": "Fita Antiderrapante",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_17_35e026",
                 "Total": 376.0,
                 "Pregão": "",
                 "Subitem": "16",
@@ -731,6 +783,7 @@
                 "Item": 1,
                 "Nome": "Espargidor Pimenta",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_18_f1a71d",
                 "Total": 2388.0,
                 "Pregão": "",
                 "Subitem": "",
@@ -745,6 +798,7 @@
                 "Item": 1,
                 "Nome": "Neoprene",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_19_dedab8",
                 "Total": 3145.5,
                 "Pregão": "",
                 "Subitem": "",
@@ -759,6 +813,7 @@
                 "Item": 1,
                 "Nome": "Refletor",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_20_d04832",
                 "Total": 552.0,
                 "Pregão": "",
                 "Subitem": "26",
@@ -773,6 +828,7 @@
                 "Item": 1,
                 "Nome": "Boia",
                 "UASG": "160440",
+                "_uid": "it_2026NC000025 (CONSUMO DIVERSOS)_21_a43f7e",
                 "Total": 491.4,
                 "Pregão": "",
                 "Subitem": "",
@@ -799,7 +855,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "22",
                 "Fornecedor": "BRAVALIMP COMERCIO DE PRODUTOS DE 1 LIMPEZA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 49.9
               },
               {
@@ -814,7 +870,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "19",
                 "Fornecedor": "BRAVALIMP COMERCIO DE PRODUTOS DE 1 LIMPEZA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 65.0
               },
               {
@@ -829,7 +885,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "24",
                 "Fornecedor": "NÃO INFORMADO",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 19.8
               },
               {
@@ -874,7 +930,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "02",
                 "Fornecedor": "DEPOTHAUS COMERCIO LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 6.1
               },
               {
@@ -889,7 +945,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "12",
                 "Fornecedor": "DEPOTHAUS COMERCIO LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 156.48
               },
               {
@@ -904,7 +960,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "22",
                 "Fornecedor": "DEPOTHAUS COMERCIO LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 26.0
               },
               {
@@ -919,7 +975,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "12",
                 "Fornecedor": "DEPOTHAUS COMERCIO LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 8.99
               },
               {
@@ -934,7 +990,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "12",
                 "Fornecedor": "J. J. VITALLI",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 24.88
               },
               {
@@ -949,7 +1005,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "03",
                 "Fornecedor": "HEIBER COMERCIO ELETRONICO LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 14.2
               },
               {
@@ -964,7 +1020,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "19",
                 "Fornecedor": "HELLA COMERCIO E SERVICOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 11.35
               },
               {
@@ -979,7 +1035,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "19",
                 "Fornecedor": "HELLA COMERCIO E SERVICOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 19.8
               },
               {
@@ -994,23 +1050,8 @@
                 "Pregão": "90023/2025",
                 "Subitem": "26",
                 "Fornecedor": "J. J. VITALLI",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 36.5
-              },
-              {
-                "Ata": "Ata 4023",
-                "Qtd": 5,
-                "CNPJ": "08.658.622/0001-13",
-                "Item": 23,
-                "Nome": "Alicate De Pressão Material: Aço Cromo Vanádio , Mordente Inferior: Reto, Comprimento: 250MM, Aplicação: Uso Geral",
-                "UASG": "160440",
-                "_uid": "it_2026NC000853 (CONSUMO DIVERSOS)_14_107fd4",
-                "Total": 124.39999999999999,
-                "Pregão": "90023/2025",
-                "Subitem": "12",
-                "Fornecedor": "J. J. VITALLI",
-                "Situação": "Aguardando entrega",
-                "Valor Unitário": 24.88
               },
               {
                 "Ata": "Ata 2017/2025",
@@ -1024,7 +1065,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "23",
                 "Fornecedor": "JEFFERSON ALVES DOS SANTOS",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 780.0
               },
               {
@@ -1039,7 +1080,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "01",
                 "Fornecedor": "MARCOS VINICIUS NETO GOMES",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 78.3
               },
               {
@@ -1054,7 +1095,7 @@
                 "Pregão": "90004/2025",
                 "Subitem": "19",
                 "Fornecedor": "MARIS DISTRIBUIDORA E ASSESSORIA LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 47.73
               },
               {
@@ -1084,7 +1125,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "26",
                 "Fornecedor": "MAX-FER TOOLS COMERCIAL LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 30.36
               },
               {
@@ -1099,7 +1140,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "19",
                 "Fornecedor": "MAX-FER TOOLS COMERCIAL LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 19.34
               },
               {
@@ -1114,7 +1155,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "24",
                 "Fornecedor": "MAX-FER TOOLS COMERCIAL LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 6.07
               },
               {
@@ -1129,7 +1170,7 @@
                 "Pregão": "90004/2025",
                 "Subitem": "27",
                 "Fornecedor": "MBEM COMERCIO E DISTRIBUICAO DE MATERIAIS ESCOLARES LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 0.63
               },
               {
@@ -1144,7 +1185,7 @@
                 "Pregão": "90010/2025",
                 "Subitem": "26",
                 "Fornecedor": "MIRIAM SUZANA MORETTI",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 92.0
               },
               {
@@ -1159,7 +1200,7 @@
                 "Pregão": "90010/2025",
                 "Subitem": "16",
                 "Fornecedor": "MONTIBELER EQUIPAMENTOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 140.0
               },
               {
@@ -1174,7 +1215,7 @@
                 "Pregão": "90010/2025",
                 "Subitem": "44",
                 "Fornecedor": "MONTIBELER EQUIPAMENTOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 9.4
               },
               {
@@ -1189,7 +1230,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "28",
                 "Fornecedor": "MONTIBELER EQUIPAMENTOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 70.0
               },
               {
@@ -1204,7 +1245,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "28",
                 "Fornecedor": "MONTIBELER EQUIPAMENTOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 22.0
               },
               {
@@ -1234,7 +1275,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "03",
                 "Fornecedor": "NEW REGLY LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 19.0
               },
               {
@@ -1249,7 +1290,7 @@
                 "Pregão": "90018/2025",
                 "Subitem": "16",
                 "Fornecedor": "NEW REGLY LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 6.5
               },
               {
@@ -1279,7 +1320,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "14",
                 "Fornecedor": "POLYANA MARCONI SPORT LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 99.37
               },
               {
@@ -1294,7 +1335,7 @@
                 "Pregão": "90023/2025",
                 "Subitem": "24",
                 "Fornecedor": "NÃO INFORMADO",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 19.8
               },
               {
@@ -1324,7 +1365,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "14",
                 "Fornecedor": "POLYANA MARCONI SPORT LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 99.37
               },
               {
@@ -1339,7 +1380,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "14",
                 "Fornecedor": "POLYANA MARCONI SPORT LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 57.97
               },
               {
@@ -1354,7 +1395,7 @@
                 "Pregão": "90017/2025",
                 "Subitem": "35",
                 "Fornecedor": "POLYANA MARCONI SPORT LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 97.37
               },
               {
@@ -1384,7 +1425,7 @@
                 "Pregão": "90010/2025",
                 "Subitem": "27",
                 "Fornecedor": "T2R COMERCIO DE ARTIGOS ESPORTIVOS E SERVICOS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 398.0
               },
               {
@@ -1401,36 +1442,6 @@
                 "Fornecedor": "BRAVALIMP COMERCIO DE PRODUTOS DE LIMPEZA LTDA",
                 "Situação": "Aguardando entrega",
                 "Valor Unitário": 123.0
-              },
-              {
-                "Ata": "Ata 4023",
-                "Qtd": 15,
-                "CNPJ": "08.658.622/0001-13",
-                "Item": 19,
-                "Nome": "Enxada Material: Aço Carbono, Material Encaixe Cabo: Ferro Fundido, Largura: 30 CM, Altura: 18CM, Peso: 1 KG, Tipo: Estampado (Achatado) , Material Cabo: Madeira, Comprimento Cabo: 150 C",
-                "UASG": "160440",
-                "_uid": "it_2026NC000853 (CONSUMO DIVERSOS)_42_7da098",
-                "Total": 547.5,
-                "Pregão": "90023/2025",
-                "Subitem": "26",
-                "Fornecedor": "J. J. VITALLI",
-                "Situação": "Aguardando entrega",
-                "Valor Unitário": 36.5
-              },
-              {
-                "Ata": "Ata 4023",
-                "Qtd": 15,
-                "CNPJ": "08.658.622/0001-13",
-                "Item": 19,
-                "Nome": "Enxada Material: Aço Carbono, Material Encaixe Cabo: Ferro Fundido, Largura: 30 CM, Altura: 18CM, Peso: 1 KG, Tipo: Estampado (Achatado) , Material Cabo: Madeira, Comprimento Cabo: 150 C",
-                "UASG": "160440",
-                "_uid": "it_2026NC000853 (CONSUMO DIVERSOS)_43_3aedeb",
-                "Total": 547.5,
-                "Pregão": "90023/2025",
-                "Subitem": "26",
-                "Fornecedor": "J. J. VITALLI",
-                "Situação": "Aguardando entrega",
-                "Valor Unitário": 36.5
               },
               {
                 "Ata": "02018/2025",
@@ -1560,7 +1571,7 @@
                 "Subitem": "51",
                 "Fornecedor": "A. J. T. F. LTDA",
                 "Situação": "Recebido",
-                "Valor Unitário": 2712
+                "Valor Unitário": 2712.0
               },
               {
                 "Ata": "18014/2025",
@@ -1574,7 +1585,7 @@
                 "Pregão": "90014/2025",
                 "Subitem": "99",
                 "Fornecedor": "AMANDA CHRISTINE MORAES LIMA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 419.5
               },
               {
@@ -1593,21 +1604,6 @@
                 "Valor Unitário": 186.4
               },
               {
-                "Ata": "",
-                "Qtd": 1,
-                "CNPJ": "39.436.640/0001-84",
-                "Item": 11,
-                "Nome": "APARELHO AR CONDICIONADO DIMENSÕES APROXIMADAS DO PRODUTO: 100 x 23 x 100 cm; COR BRANCO; VOLTAGEM 220 V; 12000 BTUS; CADASTRADO NO INMETRO; CLASSIFICAÇÃO ENERGÉTICA: A GÁS: R32; REVESTIMENTO ANTICORROSIVO",
-                "UASG": "160440",
-                "_uid": "it_2026NC003656 (PERMANENTE DIVERSOS)_3_e6f4aa",
-                "Total": 1914.06,
-                "Pregão": "90014/2025",
-                "Subitem": "51",
-                "Fornecedor": "WDCL COMERCIO E SERVICO LTDA",
-                "Situação": "Aguardando entrega",
-                "Valor Unitário": 1914.06
-              },
-              {
                 "Ata": "03014/2025",
                 "Qtd": 1,
                 "CNPJ": "40.898.065/0001-10",
@@ -1619,7 +1615,7 @@
                 "Pregão": "90014/2025",
                 "Subitem": "39",
                 "Fornecedor": "TROPICAL MOVEIS E FERRAGENS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 32.8
               }
             ],
@@ -1686,7 +1682,7 @@
                 "Pregão": "90014/2025",
                 "Subitem": "39",
                 "Fornecedor": "TROPICAL MOVEIS E FERRAGENS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 32.8
               }
             ],
@@ -1703,6 +1699,7 @@
                 "Item": 6,
                 "Nome": "CARTEIRA ESCOLAR, MATERIAL ESTRUTURA TUBO AÇO, MATERIAL TAMPO PLÁSTICO INJETADO, ESPESSURA TAMPO 25 MM, TAMANHO 60 X 45 X 46 CM, ACABAMENTO ESTRUTURA PINTADO",
                 "UASG": "160440",
+                "_uid": "it_2026NC8000 (EMERGENCIAL CARTEIRAS)_0_b944c0",
                 "Total": 7750.0,
                 "Pregão": "90002/2025",
                 "Subitem": "99",
@@ -1717,11 +1714,12 @@
                 "Item": 24,
                 "Nome": "CHUVEIRO ELÉTRICO, MATERIAL TERMOPLÁSTICO, VARIAÇÕES TEMPERATURA ÁGUA 3, COR BRANCA, POTÊNCIA 5.200 W, TENSÃO OPERAÇÃO 220 V, CARACTERÍSTICAS ADICIONAIS JATO MULTIDIRECIONADO/MANGUEIRA ANTIADERENTE",
                 "UASG": "160440",
+                "_uid": "it_2026NC8000 (EMERGENCIAL CARTEIRAS)_1_d50c6b",
                 "Total": 229.59999999999997,
                 "Pregão": "90014/2025",
                 "Subitem": "39",
                 "Fornecedor": "SEGCEL - COMERCIO E SERVICOS - LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 32.8
               }
             ],
@@ -1773,7 +1771,7 @@
                 "Pregão": "90013/2025",
                 "Subitem": "42",
                 "Fornecedor": "E. TRIPODE INDUSTRIA E COMERCIO DE MOVEIS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 3770.0
               },
               {
@@ -1818,7 +1816,7 @@
                 "Pregão": "90002/2025",
                 "Subitem": "99",
                 "Fornecedor": "ESCRIBLU COMERCIO DE MOVEIS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 933.33
               },
               {
@@ -1833,7 +1831,7 @@
                 "Pregão": "90002/2025",
                 "Subitem": "42",
                 "Fornecedor": "ESCRIBLU COMERCIO DE MOVEIS LTDA",
-                "Situação": "Aguardando entrega",
+                "Situação": "Recebido",
                 "Valor Unitário": 1666.66
               },
               {
@@ -1867,21 +1865,30 @@
                 "Valor Unitário": 598.0
               },
               {
-                "Ata": "07 2025",
-                "Qtd": 3,
-                "CNPJ": "55.372.694/0001-80",
-                "Item": 11,
-                "Nome": "GAVETEIRO MÓVEL, MATERIAL AGLOMERADO MDF, TIPO REVESTIMENTO LAMINADO MELAMÍNICO BAIXA PRESSÃO, QUANTIDADE GAVETAS 4 UN, ALTURA 42 CM, LARGURA 63,5 CM, PROFUNDIDADE 51 CM, CARACTERÍSTICAS ADICIONAIS COM CHAVES/TRAVAS SIMULTANEAS/TRATAMENTO CONTRA F E",
+                "Ata": "-",
+                "Qtd": 6,
+                "CNPJ": "58.157.989/0001-21",
+                "Item": 15,
+                "Nome": "Ventilador",
                 "UASG": "160440",
-                "_uid": "it_2026NC003172 (ARMÁRIO/MOBILIÁRIO)_9_ca7634",
-                "Total": 1260.0,
-                "Pregão": "90002/2025",
-                "Subitem": "34",
-                "Fornecedor": "HARMONIZZA MOVEIS PLANEJADOS LTDA",
-                "Situação": "Aguardando entrega",
-                "Valor Unitário": 420.0
+                "_uid": "it_2026NC003172 (ARMÁRIO/MOBILIÁRIO)_1793881154_546865",
+                "Total": 1171.02,
+                "Pregão": "90014/2025",
+                "Subitem": "51",
+                "Fornecedor": "A G E M COMERCIAL LTDA",
+                "Situação": "Recebido",
+                "Valor Unitário": 195.17
               }
             ],
+            "doc_info": {
+              "A G E M COMERCIAL LTDA": {
+                "eb": "64062.009621/2026-54",
+                "data": "05 de novembro de 2026",
+                "diex": "035",
+                "assunto": "ventiladores",
+                "empenho": ""
+              }
+            },
             "valor_recebido": 124410.0
           },
           "Planejamento ND 52 (Máquina Lavar)": {
@@ -1915,6 +1922,7 @@
                 "Item": 1,
                 "Nome": "Bebedouro",
                 "UASG": "160440",
+                "_uid": "it_2026NC000511 (BEBEDOURO EMERGENCIAL)_0_dd52ca",
                 "Total": 4298.0,
                 "Pregão": "",
                 "Subitem": "12",
@@ -1929,6 +1937,7 @@
                 "Item": 1,
                 "Nome": "Maq Gelo",
                 "UASG": "160440",
+                "_uid": "it_2026NC000511 (BEBEDOURO EMERGENCIAL)_1_0ecb72",
                 "Total": 1398.1200000000001,
                 "Pregão": "",
                 "Subitem": "38",
@@ -1943,6 +1952,7 @@
                 "Item": 1,
                 "Nome": "Chuveiro",
                 "UASG": "160440",
+                "_uid": "it_2026NC000511 (BEBEDOURO EMERGENCIAL)_2_538072",
                 "Total": 98.39999999999999,
                 "Pregão": "",
                 "Subitem": "",
@@ -1952,22 +1962,76 @@
               }
             ],
             "valor_recebido": 5800.0
+          },
+          "2026NC005168 MAT CONSTRUÇÃO (EMP IMEDIATO OUTUBRO)": {
+            "nd": "309030",
+            "pi": "C1ENASCMAD",
+            "itens": [
+              {
+                "Ata": "01005/2026",
+                "Qtd": 31,
+                "CNPJ": "26.290.918/0001-06",
+                "Item": 6,
+                "Nome": "PÓ DE PEDRA, MATERIAL BRITA 0, APLICAÇÃO ALVENARIA",
+                "UASG": "160440",
+                "_uid": "it_2026NC005168 MAT CONSTRUÇÃO (EMP IMEDIATO OUTUBRO)_1791295021_92f4ff",
+                "Total": 5153.4400000000005,
+                "Pregão": "90005/2026",
+                "Subitem": "24",
+                "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA .",
+                "Situação": "Recebido",
+                "Valor Unitário": 166.24
+              },
+              {
+                "Ata": "01023/2025",
+                "Qtd": 102,
+                "CNPJ": "26.290.918/0001-06",
+                "Item": 86,
+                "Nome": "REVESTIMENTO PISO, MATERIAL PORCELANATO, APLICAÇÃO PISOS EM GERAL, LARGURA 60 CM, COMPRIMENTO 60 CM, TIPO RETIFICADO",
+                "UASG": "160440",
+                "_uid": "it_2026NC005168 MAT CONSTRUÇÃO (EMP IMEDIATO OUTUBRO)_1791296061_2c59b1",
+                "Total": 4803.18,
+                "Pregão": "90023/2025",
+                "Subitem": "24",
+                "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
+                "Situação": "Recebido",
+                "Valor Unitário": 47.09
+              },
+              {
+                "Ata": "01023/2025",
+                "Qtd": 2,
+                "CNPJ": "26.290.918/0001-06",
+                "Item": 71,
+                "Nome": "ARGAMASSA, COMPOSIÇÃO CIMENTO, CALCÁRIO E ADITIVOS, CARACTERÍSTICAS ADICIONAIS ANTIFUNGOS E IMPERMEÁVEL, TIPO REJUNTE",
+                "UASG": "160440",
+                "_uid": "it_2026NC005168 MAT CONSTRUÇÃO (EMP IMEDIATO OUTUBRO)_1791296210_4c1bc9",
+                "Total": 39.6,
+                "Pregão": "90023/2025",
+                "Subitem": "24",
+                "Fornecedor": "DANIELA TENFEN DISTRIBUIDORA LTDA",
+                "Situação": "Recebido",
+                "Valor Unitário": 19.8
+              }
+            ],
+            "doc_info": {
+              "DANIELA TENFEN DISTRIBUIDORA LTDA": {
+                "eb": "64062.008616/2026-24",
+                "data": "06 de outubro de 2026",
+                "diex": "033",
+                "assunto": "Material de Construção",
+                "empenho": ""
+              },
+              "DANIELA TENFEN DISTRIBUIDORA LTDA .": {
+                "eb": "64062.008617/2026-79",
+                "data": "06 de setembro de 2026",
+                "diex": "034",
+                "assunto": "materiais de construção",
+                "empenho": ""
+              }
+            },
+            "valor_recebido": 10000.0
           }
         }
-      },
-      {
-        "id": "13RCMEC_CFGS",
-        "ncs": {
-          "2026NC000512": {
-            "nd": "52",
-            "itens": [],
-            "valor_recebido": 4000.0
-          }
-        }
-      },
-      {
-        "id": "23º BI_FISCALIZAÇÃO",
-        "ncs": {}
       },
       {
         "id": "23º BI_SAÚDE",
@@ -1990,6 +2054,171 @@
                 "Fornecedor": "HOSPLIVE MEDICAMENTOS E MATERIAIS MEDICOS LTDA",
                 "Situação": "Planejamento",
                 "Valor Unitário": 279.8
+              },
+              {
+                "Ata": "",
+                "Qtd": 800,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 10,
+                "Nome": "Amoxilina + Clavulanato 875mg + 125mg - Comprimido",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_1_d7cab9",
+                "Total": 1904.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 2.38
+              },
+              {
+                "Ata": "",
+                "Qtd": 400,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 12,
+                "Nome": "Azitromicina 500mg - Comprimido",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_2_b0f0ba",
+                "Total": 336.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 0.84
+              },
+              {
+                "Ata": "",
+                "Qtd": 30,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 67,
+                "Nome": "Hidróxido de alumínio, concentração 60mg/ ml, forma farmacêutica: suspensão oral",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_4_b13492",
+                "Total": 105.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 3.5
+              },
+              {
+                "Ata": "",
+                "Qtd": 3000,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 84,
+                "Nome": "Paracetamol 750mg - Comprimido",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_5_05d102",
+                "Total": 360.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 0.12
+              },
+              {
+                "Ata": "",
+                "Qtd": 150,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 712,
+                "Nome": "Cefalexina 500mg - Comprimido",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_6_7b9451",
+                "Total": 102.00000000000001,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 0.68
+              },
+              {
+                "Ata": "",
+                "Qtd": 2500,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 731,
+                "Nome": "Dipirona 1G - Comprimido",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_7_90450b",
+                "Total": 1200.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 0.48
+              },
+              {
+                "Ata": "",
+                "Qtd": 100,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 854,
+                "Nome": "Dexametasona 1mg/g creme bisnaga 10g",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_8_1553f2",
+                "Total": 225.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS E MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 2.25
+              },
+              {
+                "Ata": "",
+                "Qtd": 400,
+                "CNPJ": "13.444.848/0001-51",
+                "Item": 901,
+                "Nome": "Dexametasona 4mg/ml, ampola 2,5ml",
+                "UASG": "160155",
+                "_uid": "it_2026NC431226_8_437b5d",
+                "Total": 428.0,
+                "Pregão": "90013/2025",
+                "Subitem": "09",
+                "Fornecedor": "CIRÚRGICA MODELO COMÉRCIO DE MATERIAIS MÉDICOS E HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 1.07
+              },
+              {
+                "Ata": "",
+                "Qtd": 3,
+                "CNPJ": "60.278.402/0001-84",
+                "Item": 105,
+                "Nome": "APARELHO MONITOR DE GLICOSE – KIT MONITOR PARA CONTROLE DE GLICEMIA COM CODIFICAÇÃO AUTOMÁTICA; RESULTADO EM ATÉ 5 SEGUNDOS; VISOR AMPLIADO. ARMAZENAMENTO DE MEMÓRIA, EXIBIÇÃO DE MÉDIA DE RESULTADO COM POSSIBILIDADE DE BAIXAR O RESULTADO. REGISTRADO E APROVADO PELA ANVISA. A NECESSIDADE DO MEDIDOR SER DE MARCA GTECH FREE SE JUSTIFICA EM VIRTUDE DO POSTO MÉDICO JÁ POSSUIR AS TIRAS DE GLICOSSE DESSA MARCA",
+                "UASG": "160209",
+                "_uid": "it_2026NC431226_9_a6f4b0",
+                "Total": 173.97,
+                "Pregão": "90013/2025",
+                "Subitem": "36",
+                "Fornecedor": "CBD DISTRIBUIDORA OFICIAL DE MEDICAMENTOS E MATERIAIS HOSPITALARES LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 57.99
+              },
+              {
+                "Ata": "",
+                "Qtd": 3,
+                "CNPJ": "37.265.248/0001-94",
+                "Item": 222,
+                "Nome": "Torniquete tático",
+                "UASG": "160479",
+                "_uid": "it_2026NC431226_10_30737e",
+                "Total": 720.0,
+                "Pregão": "90006/2025",
+                "Subitem": "36",
+                "Fornecedor": "DMD EQUIPAMENTOS LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 240.0
+              },
+              {
+                "Ata": "",
+                "Qtd": 3,
+                "CNPJ": "37.265.248/0001-94",
+                "Item": 225,
+                "Nome": "Lona tática/ Maca tática dobrável",
+                "UASG": "160479",
+                "_uid": "it_2026NC431226_11_5b51f7",
+                "Total": 840.0,
+                "Pregão": "90006/2025",
+                "Subitem": "36",
+                "Fornecedor": "DMD EQUIPAMENTOS LTDA",
+                "Situação": "Planejamento",
+                "Valor Unitário": 280.0
               }
             ],
             "valor_recebido": 7641.56
@@ -2004,6 +2233,19 @@
             "indicativo_diex": "SAÚDE/23º BI",
             "assinatura_funcao": "Chefe da Seção"
           }
+        }
+      },
+      {
+        "id": "23º BI_FISCALIZAÇÃO",
+        "ncs": {}
+      },
+      {
+        "id": "_keepalive_ping",
+        "ncs": {
+          "status": "active",
+          "service": "github_actions_keep_alive",
+          "last_ping": "2026-12-12 21:53:07 UTC",
+          "ping_count": 37
         }
       }
     ]
